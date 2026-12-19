@@ -6,324 +6,508 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <title>Payment Account</title>
+    <title>Payment Hub — Alika Shop</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
+      :root {
+        --bg-page: #070d19;
+        --card-surface: rgba(255, 255, 255, 0.04);
+        --border-subtle: rgba(255, 255, 255, 0.08);
+      }
+
       * {
-        margin: 0;
-        padding: 0;
         box-sizing: border-box;
-        font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
       }
 
       body {
-        background: linear-gradient(
-          135deg,
-          #0f172a 0%,
-          #1e293b 50%,
-          #0f172a 100%
-        );
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--bg-page);
+        background-image:
+          radial-gradient(
+            circle at 15% 10%,
+            rgba(37, 99, 235, 0.22),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 85% 25%,
+            rgba(16, 185, 129, 0.14),
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at 50% 90%,
+            rgba(249, 115, 22, 0.1),
+            transparent 40%
+          );
+        color: #f8fafc;
         min-height: 100vh;
-        padding: 32px 24px;
+        -webkit-font-smoothing: antialiased;
       }
 
-      .container {
-        max-width: 420px;
+      .app-shell {
+        max-width: 440px;
         margin: 0 auto;
       }
 
-      .header {
-        text-align: center;
-        color: #fff;
-        padding: 20px 0 32px;
+      /* Header Frosted */
+      .brand-badge {
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        color: #6ee7b7;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        backdrop-filter: blur(8px);
       }
 
-      .header h1 {
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: 0.3px;
-        color: #f8fafc;
-        margin-bottom: 8px;
+      .merchant-bar {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        backdrop-filter: blur(12px);
       }
 
-      .header p {
-        font-size: 14px;
-        color: #94a3b8;
-        line-height: 1.6;
-      }
-
-      /* Kartu Rekening — Gaya Kartu Bank */
-      .bank-card {
-        background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
-        border-radius: 20px;
-        padding: 24px;
-        margin-bottom: 20px;
-        box-shadow:
-          0 10px 30px rgba(0, 0, 0, 0.25),
-          inset 0 1px 0 rgba(255, 255, 255, 0.8);
-        border: 1px solid rgba(148, 163, 184, 0.2);
+      /* Base Kartu Bank Premium */
+      .virtual-card {
+        border-radius: 22px;
+        padding: 22px;
         position: relative;
         overflow: hidden;
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow:
+          0 20px 40px -15px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25);
         transition:
-          transform 0.3s ease,
+          transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
           box-shadow 0.3s ease;
       }
 
-      .bank-card:hover {
-        transform: translateY(-3px);
+      .virtual-card:hover {
+        transform: translateY(-4px);
         box-shadow:
-          0 14px 35px rgba(0, 0, 0, 0.3),
-          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+          0 26px 48px -14px rgba(0, 0, 0, 0.65),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
       }
 
-      /* Garis hiasan atas kartu */
-      .bank-card::before {
+      /* Efek kilau halus diagonal */
+      .virtual-card::before {
         content: "";
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 5px;
-        background: linear-gradient(90deg, #1e40af, #3b82f6, #10b981);
+        inset: 0;
+        background: radial-gradient(
+          circle at 85% 15%,
+          rgba(255, 255, 255, 0.18),
+          transparent 45%
+        );
+        pointer-events: none;
       }
 
-      .bank-header {
+      /* Tema warna masing-masing bank */
+      .card-sultra {
+        background: linear-gradient(
+          135deg,
+          #0b2e6f 0%,
+          #1d4ed8 55%,
+          #059669 100%
+        );
+      }
+
+      .card-bni {
+        background: linear-gradient(
+          135deg,
+          #0f4c5c 0%,
+          #0d9488 55%,
+          #ea580c 100%
+        );
+      }
+
+      .card-bri {
+        background: linear-gradient(
+          135deg,
+          #002b5b 0%,
+          #00529c 60%,
+          #e65c00 100%
+        );
+      }
+
+      .logo-pill {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #ffffff;
+        padding: 5px;
         display: flex;
         align-items: center;
-        gap: 14px;
-        margin-bottom: 16px;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
       }
 
-      .bank-logo {
-        width: 48px;
-        height: 48px;
+      .logo-pill img {
+        max-width: 100%;
+        max-height: 100%;
         object-fit: contain;
-        border-radius: 10px;
-        background: #eff6ff;
-        padding: 6px;
-        border: 1px solid #dbeafe;
       }
 
-      .bank-name-group {
-        display: flex;
-        flex-direction: column;
+      /* Chip EMV Realistis */
+      .emv-chip {
+        width: 38px;
+        height: 28px;
+        border-radius: 6px;
+        background: linear-gradient(
+          135deg,
+          #fde68a 0%,
+          #f59e0b 50%,
+          #fef3c7 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        position: relative;
+        opacity: 0.9;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
       }
 
-      .bank-name {
-        font-size: 18px;
-        font-weight: 800;
-        color: #1e293b;
-        letter-spacing: 0.4px;
+      .emv-chip::after {
+        content: "";
+        position: absolute;
+        inset: 6px 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.25);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.25);
       }
 
-      .bank-label {
-        font-size: 11px;
-        color: #64748b;
-        font-weight: 500;
+      .card-label {
+        font-size: 0.65rem;
         text-transform: uppercase;
         letter-spacing: 1px;
-      }
-
-      .divider {
-        height: 1px;
-        background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
-        margin: 10px 0 14px;
-      }
-
-      .owner-label {
-        font-size: 11px;
-        color: #64748b;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 4px;
-      }
-
-      .owner-name {
-        font-size: 15px;
-        color: #0f172a;
+        color: rgba(255, 255, 255, 0.7);
         font-weight: 600;
-        letter-spacing: 0.5px;
-        margin-bottom: 16px;
       }
 
-      .number-label {
-        font-size: 11px;
-        color: #64748b;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 6px;
-      }
-
-      .account-number {
-        font-size: 20px;
-        font-weight: 700;
-        color: #1e40af;
-        background: #eff6ff;
-        padding: 16px;
-        border-radius: 12px;
-        text-align: center;
-        letter-spacing: 3px;
-        font-family: "Courier New", Consolas, monospace;
-        border: 1px solid #bfdbfe;
-        margin-bottom: 14px;
-      }
-
-      .copy-btn {
-        background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
-        color: #fff;
-        border: none;
-        padding: 14px;
-        border-radius: 12px;
-        font-size: 15px;
+      .card-number {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.28rem;
         font-weight: 600;
-        cursor: pointer;
-        width: 100%;
-        transition: all 0.25s ease;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        letter-spacing: 1.2px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
       }
 
-      .copy-btn:hover {
-        background: linear-gradient(90deg, #1e40af 0%, #3b82f6 100%);
-        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+      /* Tombol Salin Glass */
+      .btn-glass-copy {
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        color: #ffffff;
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 10px 14px;
+        transition: all 0.2s ease;
       }
 
-      .copy-btn:active {
+      .btn-glass-copy:hover {
+        background: rgba(255, 255, 255, 0.26);
+        color: #ffffff;
+      }
+
+      .btn-glass-copy:active {
         transform: scale(0.97);
       }
 
-      .copy-btn.copied {
-        background: linear-gradient(90deg, #059669 0%, #10b981 100%);
-        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      .btn-glass-copy.copied {
+        background: #10b981;
+        border-color: #34d399;
+        color: #022c22;
       }
 
-      .footer {
-        text-align: center;
-        color: #64748b;
-        font-size: 12px;
-        margin-top: 24px;
-        padding-top: 16px;
-        padding-bottom: 70px;
-        border-top: 1px solid rgba(148, 163, 184, 0.15);
+      .note-panel {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        color: #cbd5e1;
+        font-size: 0.82rem;
+        backdrop-filter: blur(10px);
       }
 
-      .footer-note {
-        color: #94a3b8;
-        font-size: 11px;
-        margin-top: 6px;
-        line-height: 1.5;
-      }
-
-      /* Responsif */
-      @media (max-width: 480px) {
-        body {
-          padding: 20px 16px;
-        }
-        .bank-card {
-          padding: 20px;
-        }
-        .account-number {
-          font-size: 18px;
-          padding: 14px;
-          letter-spacing: 2px;
+      @media (max-width: 400px) {
+        .card-number {
+          font-size: 1.08rem;
+          letter-spacing: 0.6px;
         }
       }
     </style>
   </head>
-  <body>
-    <div class="container">
-      <div class="header">
-        <h1>Rekening Transaksi</h1>
-        <h2>Alika Shop<br /><br /></h2>
-        <p>
-          a.n.
-          <strong>NURFADILA</strong><br />Salin nomor rekening di bawah ini
-          untuk menyelesaikan transaksi
+  <body class="py-4 px-3">
+    <div class="app-shell">
+      <!-- Header -->
+      <header class="text-center mb-4">
+        <span
+          class="badge rounded-pill brand-badge px-3 py-2 mb-3 d-inline-flex align-items-center gap-1"
+        >
+          <i class="bi bi-patch-check-fill"></i> Rekening Resmi Terverifikasi
+        </span>
+        <h1 class="h4 fw-bold mb-1">Rekening Transaksi</h1>
+        <p class="small text-secondary mb-3">
+          Pilih bank & salin nomor rekening dengan sekali ketuk
         </p>
-      </div>
 
-      <!-- REKENING 1 - Bank Sultra -->
-      <div class="bank-card">
-        <div class="bank-header">
-          <img
-            src="assets/sultra.jpg"
-            alt="Logo Bank Sultra"
-            class="bank-logo"
-          />
-          <div class="bank-name-group">
-            <span class="bank-label">Bank</span>
-            <div class="bank-name">SULTRA</div>
+        <!-- Bar Info Pemilik -->
+        <div
+          class="merchant-bar p-3 d-flex align-items-center justify-content-between text-start"
+        >
+          <div>
+            <div
+              class="text-uppercase text-secondary fw-semibold"
+              style="font-size: 0.65rem; letter-spacing: 1px"
+            >
+              Merchant
+            </div>
+            <div class="fw-bold text-white">Alika Shop</div>
+          </div>
+          <div class="text-end">
+            <div
+              class="text-uppercase text-secondary fw-semibold"
+              style="font-size: 0.65rem; letter-spacing: 1px"
+            >
+              Atas Nama
+            </div>
+            <div class="fw-bold text-info">NURFADILA</div>
           </div>
         </div>
-        <div class="divider"></div>
-        <div class="owner-label">Nama Pemilik</div>
-        <div class="owner-name">NURFADILA</div>
-        <div class="number-label">Nomor Rekening</div>
-        <div class="account-number" id="rek1">00102010066171</div>
-        <button class="copy-btn" onclick="copyText('rek1', this)">
-          📋 Salin Nomor Rekening
-        </button>
-      </div>
+      </header>
 
-      <!-- REKENING 2 - BNI -->
-      <div class="bank-card">
-        <div class="bank-header">
-          <img src="assets/bni.png" alt="Logo BNI" class="bank-logo" />
-          <div class="bank-name-group">
-            <span class="bank-label">Bank</span>
-            <div class="bank-name">BNI</div>
+      <!-- Daftar Kartu Virtual -->
+      <main class="d-flex flex-column gap-3">
+        <!-- KARTU 1: Bank Sultra -->
+        <section class="virtual-card card-sultra">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="logo-pill">
+                <img src="assets/sultra.jpg" alt="Logo Bank Sultra" />
+              </div>
+              <div>
+                <div class="card-label">Bank Pembangunan Daerah</div>
+                <div class="fw-bold fs-5 lh-sm">Bank Sultra</div>
+              </div>
+            </div>
+            <i
+              class="bi bi-wifi fs-5 opacity-75"
+              style="transform: rotate(90deg)"
+            ></i>
+          </div>
+
+          <div class="emv-chip mb-3"></div>
+
+          <div class="mb-3">
+            <div class="card-label mb-1">Nomor Rekening</div>
+            <div class="card-number user-select-all">0010 2010 0661 71</div>
+          </div>
+
+          <div
+            class="d-flex align-items-end justify-content-between gap-2 pt-1"
+          >
+            <div>
+              <div class="card-label">Pemilik</div>
+              <div class="fw-semibold small tracking-wide">NURFADILA</div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-glass-copy d-inline-flex align-items-center gap-2"
+              onclick="copyAccount('00102010066171', 'Bank Sultra', this)"
+            >
+              <i class="bi bi-copy"></i>
+              <span>Salin Nomor</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- KARTU 2: BNI -->
+        <section class="virtual-card card-bni">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="logo-pill">
+                <img src="assets/bni.png" alt="Logo BNI" />
+              </div>
+              <div>
+                <div class="card-label">Bank Negara Indonesia</div>
+                <div class="fw-bold fs-5 lh-sm">BNI</div>
+              </div>
+            </div>
+            <i
+              class="bi bi-wifi fs-5 opacity-75"
+              style="transform: rotate(90deg)"
+            ></i>
+          </div>
+
+          <div class="emv-chip mb-3"></div>
+
+          <div class="mb-3">
+            <div class="card-label mb-1">Nomor Rekening</div>
+            <div class="card-number user-select-all">0374 6831 94</div>
+          </div>
+
+          <div
+            class="d-flex align-items-end justify-content-between gap-2 pt-1"
+          >
+            <div>
+              <div class="card-label">Pemilik</div>
+              <div class="fw-semibold small">NURFADILA</div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-glass-copy d-inline-flex align-items-center gap-2"
+              onclick="copyAccount('0374683194', 'BNI', this)"
+            >
+              <i class="bi bi-copy"></i>
+              <span>Salin Nomor</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- KARTU 3: BRI -->
+        <section class="virtual-card card-bri">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="logo-pill">
+                <img src="assets/bri.png" alt="Logo BRI" />
+              </div>
+              <div>
+                <div class="card-label">Bank Rakyat Indonesia</div>
+                <div class="fw-bold fs-5 lh-sm">BRI</div>
+              </div>
+            </div>
+            <i
+              class="bi bi-wifi fs-5 opacity-75"
+              style="transform: rotate(90deg)"
+            ></i>
+          </div>
+
+          <div class="emv-chip mb-3"></div>
+
+          <div class="mb-3">
+            <div class="card-label mb-1">Nomor Rekening</div>
+            <div class="card-number user-select-all">3055 0103 5812 539</div>
+          </div>
+
+          <div
+            class="d-flex align-items-end justify-content-between gap-2 pt-1"
+          >
+            <div>
+              <div class="card-label">Pemilik</div>
+              <div class="fw-semibold small">NURFADILA</div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-glass-copy d-inline-flex align-items-center gap-2"
+              onclick="copyAccount('305501035812539', 'BRI', this)"
+            >
+              <i class="bi bi-copy"></i>
+              <span>Salin Nomor</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Catatan Keamanan -->
+        <div class="note-panel p-3 d-flex gap-3 align-items-start mt-1">
+          <i class="bi bi-shield-lock-fill text-info fs-5 flex-shrink-0"></i>
+          <div>
+            Pastikan nama penerima adalah
+            <strong class="text-white">NURFADILA</strong> sebelum mengirim
+            pembayaran. Setelah transfer, silakan kirim bukti pembayaran untuk
+            verifikasi.
           </div>
         </div>
-        <div class="divider"></div>
-        <div class="owner-label">Nama Pemilik</div>
-        <div class="owner-name">NURFADILA</div>
-        <div class="number-label">Nomor Rekening</div>
-        <div class="account-number" id="rek2">0374683194</div>
-        <button class="copy-btn" onclick="copyText('rek2', this)">
-          📋 Salin Nomor Rekening
-        </button>
-      </div>
+      </main>
 
-      <!-- REKENING 3 - BRI -->
-      <div class="bank-card">
-        <div class="bank-header">
-          <img src="assets/bri.png" alt="Logo BRI" class="bank-logo" />
-          <div class="bank-name-group">
-            <span class="bank-label">Bank</span>
-            <div class="bank-name">BRI</div>
+      <!-- Footer -->
+      <footer class="text-center text-secondary small mt-4 pb-3">
+        &copy; 2026 Alika Shop &bull; Secure Payment Page
+      </footer>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div
+      class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3"
+    >
+      <div
+        id="copyToast"
+        class="toast align-items-center border-0 rounded-pill px-2 shadow-lg"
+        style="background: #f8fafc; color: #0f172a"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div
+            class="toast-body d-flex align-items-center gap-2 fw-semibold small"
+          >
+            <i class="bi bi-check-circle-fill text-success fs-6"></i>
+            <span id="toastMessage">Nomor rekening disalin!</span>
           </div>
-        </div>
-        <div class="divider"></div>
-        <div class="owner-label">Nama Pemilik</div>
-        <div class="owner-name">NURFADILA</div>
-        <div class="number-label">Nomor Rekening</div>
-        <div class="account-number" id="rek3">305501035812539</div>
-        <button class="copy-btn" onclick="copyText('rek3', this)">
-          📋 Salin Nomor Rekening
-        </button>
-      </div>
-
-      <div class="footer">
-        <div class="footer-note">
-          ⚠️ Pastikan nama penerima adalah <strong>NURFADILA</strong> sebelum
-          mengirim pembayaran.<br />
-          Setelah transfer, silakan kirim bukti pembayaran untuk verifikasi.
-          Terima kasih! 🙏
         </div>
       </div>
     </div>
 
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
     <script>
-      function copyText(id, btn) {
-        const text = document.getElementById(id).innerText;
-        navigator.clipboard.writeText(text).then(() => {
+      const copyToast = new bootstrap.Toast(
+        document.getElementById("copyToast"),
+        {
+          delay: 2200,
+        },
+      );
+
+      function copyAccount(rawNumber, bankName, btn) {
+        const onSuccess = () => {
           btn.classList.add("copied");
-          btn.innerText = "✅ BERHASIL DISALIN";
+          btn.innerHTML =
+            '<i class="bi bi-check2-circle"></i><span>Disalin</span>';
+
+          document.getElementById("toastMessage").textContent =
+            `Rekening ${bankName} berhasil disalin!`;
+          copyToast.show();
+
           setTimeout(() => {
             btn.classList.remove("copied");
-            btn.innerText = "📋 Salin Nomor Rekening";
-          }, 2500);
-        });
+            btn.innerHTML =
+              '<i class="bi bi-copy"></i><span>Salin Nomor</span>';
+          }, 2200);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(rawNumber).then(onSuccess);
+        } else {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = rawNumber;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          onSuccess();
+        }
       }
     </script>
   </body>

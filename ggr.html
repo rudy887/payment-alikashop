@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Informasi Rekening Pembayaran</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      }
+
+      body {
+        background-color: #f0f4f8;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      /* Kontainer dengan rasio 3:4 Portrait */
+      .rekening-card {
+        width: 360px;
+        aspect-ratio: 3 / 4;
+        background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        padding: 30px 24px;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #e2e8f0;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      .header h1 {
+        font-size: 22px;
+        color: #1a365d;
+        margin-bottom: 6px;
+      }
+
+      .header p {
+        font-size: 14px;
+        color: #64748b;
+      }
+
+      .garis-pembatas {
+        height: 3px;
+        background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+        border-radius: 2px;
+        margin-bottom: 22px;
+      }
+
+      .bank-item {
+        background-color: #eff6ff;
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 14px;
+        border-left: 4px solid #3b82f6;
+      }
+
+      .bank-nama {
+        font-size: 17px;
+        font-weight: bold;
+        color: #1e40af;
+        margin-bottom: 8px;
+      }
+
+      .bank-detail {
+        font-size: 14px;
+        color: #334155;
+        line-height: 1.6;
+      }
+
+      .catatan {
+        margin-top: auto;
+        background-color: #fffbeb;
+        border-radius: 10px;
+        padding: 14px 16px;
+        border-left: 4px solid #f59e0b;
+      }
+
+      .catatan h3 {
+        font-size: 15px;
+        color: #92400e;
+        margin-bottom: 6px;
+      }
+
+      .catatan p {
+        font-size: 13px;
+        color: #78350f;
+        line-height: 1.5;
+      }
+
+      .terima-kasih {
+        text-align: center;
+        margin-top: 14px;
+        font-size: 15px;
+        color: #475569;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rekening-card">
+      <div class="header">
+        <h1>INFORMASI REKENING</h1>
+        <p>Silakan pilih bank untuk pembayaran</p>
+      </div>
+
+      <div class="garis-pembatas"></div>
+
+      <!-- UBAH DATA DI BAWAH SESUAI REKENING ANDA -->
+      <div class="bank-item">
+        <div class="bank-nama">🏦 BANK BCA</div>
+        <div class="bank-detail">
+          No. Rekening : <strong>123 456 7890</strong><br />
+          Atas Nama : <strong>Budi Santoso</strong><br />
+          Cabang : Kendari
+        </div>
+      </div>
+
+      <div class="bank-item">
+        <div class="bank-nama">🏦 BANK BRI</div>
+        <div class="bank-detail">
+          No. Rekening : <strong>098 765 4321</strong><br />
+          Atas Nama : <strong>Budi Santoso</strong><br />
+          Cabang : Kendari
+        </div>
+      </div>
+
+      <div class="bank-item">
+        <div class="bank-nama">🏦 BANK MANDIRI</div>
+        <div class="bank-detail">
+          No. Rekening : <strong>456 789 0123</strong><br />
+          Atas Nama : <strong>Budi Santoso</strong><br />
+          Cabang : Kendari
+        </div>
+      </div>
+
+      <div class="catatan">
+        <h3>💡 Catatan Penting</h3>
+        <p>
+          • Pastikan nomor rekening benar sebelum transfer.<br />
+          • Kirim bukti pembayaran ke WhatsApp kami agar segera diproses.<br />
+          • Terima kasih atas kepercayaan Anda 🙏
+        </p>
+      </div>
+
+      <div class="terima-kasih">Terima Kasih 🙏</div>
+    </div>
+  </body>
+</html>
